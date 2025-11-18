@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="login-container">
+    <h2>Bejelentkezés</h2>
+    <div class="book">
+        <img class="bookimg" src="{{ url_for('static', filename='images/book.png') }}" alt="book">
+    </div>
+
+    <form id="form" class="fancy-form" method="POST">
+        <div>
+            <label>Felhasználónév:</label>
+            <input type="text" name="username" required>
+
+            <label>Jelszó:</label>
+            <input type="password" name="password" required><br>
+            <br>
+
+            <button type="submit">Bejelentkezés</button>
+        </div>
+    </form>
+
+    <br>
+    <p>Nem regisztráltál fiókot?
+        <a class="register_now" href="{{ url_for('register') }}"><strong>Regisztrálj!</strong></a>
+    </p>
+</div>
+
+{% endblock %}
+

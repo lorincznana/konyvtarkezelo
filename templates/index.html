@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-image">
+    <img src="{{ url_for('static', filename='images/book.png') }}" alt="book" data-aos="fade-up">
+
+    <h2 data-aos="fade_up">
+      K<br>Ö<br>N<br>Y<br>V
+    </h2>
+
+    <div class="hero-image_overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-content_info" data-aos="fade-left">
+      <h1>Ellenőrizd a könyvtárod tartalmát otthonról.</h1>
+      <p>Elérhető könyveinket minden héten frissítjük.</p>
+        {% if not current_user.is_authenticated %}
+          <div class="hero-content_buttons">
+            <a class="login" href="{{ url_for('register') }}">Regisztráció</a>
+            <a class="login" href="{{ url_for('login') }}">Bejelentkezés</a>
+          </div>
+        {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

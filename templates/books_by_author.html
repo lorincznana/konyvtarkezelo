@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{{ author.name }} könyvei</h2>
+
+  {% if author.books %}
+    <ul>
+      {% for book in author.books %}
+        <li>
+          <strong>{{ book.title }}</strong>
+          {% if book.published_year %}
+            ({{ book.published_year }})
+          {% endif %}
+          {% if book.category %}
+            – kategória: {{ book.category.name }}
+          {% endif %}
+            - elérhető darabszám: {{ book.available_copies }}
+
+            <hr>
+            <h4>Hozzászólások:</h4>
+          {% if book.comments %}
+              {% for c in book.comments %}
+                  <div>
+                      {{ c.user.name }}
+                      {{ c.created_at }}
+                      <p>{{ c.comment }}</p>
+                      {% if c.user_id == current_user.id or current_user.role.name|lower in ['admin', 'librarian'] %}
+                          <form action="{{ url_for('delete_comment', comment_id=c.id) }}" method="POST" style="display:inline;">
+                              <button type="submit">🗑️ Törlés</button>
+                          </form>
+                      {% endif %}
+
+                  </div>
+              {% endfor %}
+          {% else %}
+              <p>Nincsenek kommentek még.</p>
+          {% endif %}
+
+
+
+          <form action="{{ url_for('add_comment', book_id=book.id) }}" method="POST">
+            <textarea name="comment" rows="2" class="form_control" placeholder="Kommentelj!" required></textarea>
+            <button type="submit" class="btn btn-primary btn">Küldés</button>
+          </form>
+          <hr>
+
+
+
+
+
+
+
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Ennek a szerzőnek még nincsenek könyvei.</p>
+  {% endif %}
+
+  <a href="{{ url_for('list_authors') }}">← Vissza a szerzőkhöz</a>
+{% endblock %}

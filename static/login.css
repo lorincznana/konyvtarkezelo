@@ -1,0 +1,122 @@
+.login-container   {
+    color: var(--third-color);
+    margin: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+}
+
+
+.book {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.book img {
+    width: 300px;
+    display: block;
+    margin: 0 auto;
+    padding: 1.5em;
+}
+
+
+form.fancy-form {
+
+    overflow: hidden;
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    justify-content: flex-start;
+    width: auto;
+    min-width: 280px;
+
+    height: auto;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 20px rgba(134, 94, 108, 0.6);
+
+    padding: 25px 30px;
+    gap: 10px;
+
+    overflow: hidden;
+    text-align: center;
+
+}
+
+
+
+
+.book{
+    max-width: 50%;
+}
+
+img.bookimg{
+    width: 300px;
+    margin: auto;
+    display: block;
+    padding: 1.5em;
+}
+
+
+
+
+
+
+form.fancy-form  div {
+    margin: 0.1em 0;
+    width: 100%;
+    margin-bottom:4px;
+}
+
+form.fancy-form label{
+    display :block;
+    width: 100%;
+}
+
+
+
+form.fancy-form button[type=submit] {
+    font-weight: 1000;
+    color: var(--color-creamson);
+    background-color: var(--primary-color);
+
+    padding: 12px 28px;
+    border-radius: 12px;
+
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+form.fancy-form button[type=submit]:hover{
+    background-color: var(--gray-100);
+    transform: translateY(-2px);
+
+}
+
+form.fancy-form input[type=email]:invalid {
+    background-color: var(--primary-color);
+
+}
+
+form.fancy-form :focus {
+    border-color:var(--primary-color);
+    border-width: thick;
+}
+
+form.fancy-form fieldset {
+    border: transparent;
+
+}
+
+.register-now{
+    font-weight: bold;
+
+}
+
+

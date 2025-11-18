@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{% if author %}Szerző szerkesztése{% else %}Új szerző hozzáadása{% endif %}</h2>
+  <form method="post">
+  <div>
+    <label>Név: <input type="text" name="name" value="{{ author.name if author else '' }}"></label>
+    </div>
+    <div>
+    <br><label>Életrajz: <textarea name="bio">{{ author.bio if author else '' }}</textarea></label>
+    <button type="submit">Mentés</button>
+  </div>
+  </form>
+{% endblock %}

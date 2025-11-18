@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="authors-container">
+    <h2>Szerzők</h2>
+
+    {% if current_user.is_authenticated and current_user.role and current_user.role.name|lower in ['admin', 'librarian'] %}
+      <a class="add-author" href="{{ url_for('new_author') }}">➕ Új szerző hozzáadása</a>
+    {% endif %}
+
+    <ul class="authors-list">
+      {% for author in authors %}
+        <li class="author-card">
+          <strong>{{ author.name }}</strong>
+          <p class="author-bio">{{ author.bio }}</p>
+
+          <div class="author-actions">
+            <a href="{{ url_for('books_by_author', author_id=author.id) }}">📚 Könyvei</a>
+            {% if current_user.is_authenticated and current_user.role and current_user.role.name|lower in ['admin', 'librarian'] %}
+              | <a href="{{ url_for('edit_author', id=author.id) }}">✏️ Szerkesztés</a>
+              | <a href="{{ url_for('delete_author', id=author.id) }}">🗑️ Törlés</a>
+            {% endif %}
+          </div>
+        </li>
+      {% else %}
+        <p>Nincsenek szerzők...</p>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}

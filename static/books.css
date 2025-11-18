@@ -1,0 +1,75 @@
+.books-container{
+    margin: 40px auto;
+    padding: 24px;
+    width: 90%;
+    max-width: 980px;
+
+    background: var(--color-creamson);
+    border: 1px solid var(--color-creamson);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 20px rgba(94, 122, 134, 0.6);
+    color: var(--third-color);
+}
+
+.books-container h2 {
+    margin: 0 0 14px 0;
+    font-family: var(--playfair-display);
+    color: var(--secondary-color);
+}
+
+.add-book {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+.books-list{
+    list-style: none;
+
+    display: list-item;
+
+
+    gap: 20px;
+}
+
+.book-card {
+    box-shadow: 0 0 20px rgba(195, 189, 169, 0.6);
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 120px;
+    display: flex;
+
+    margin-bottom: 10px;
+    transition: transform .18s ease, box-shadow .18s ease;
+
+}
+
+.book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(94, 122, 134, 0.6);
+}
+
+.author-actions {
+  font-size: 0.9rem;
+}
+
+.author-actions a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600; }
+
+.book-actions a {
+  font-weight: 600;
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.book-actions a:hover {
+  text-decoration: underline;
+  color: var(--secondary-color);
+}

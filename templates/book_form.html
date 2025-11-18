@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if book %}Könyv szerkesztése{% else %}Új könyv hozzáadása{% endif %}</h2>
+
+<form method="POST"
+      action="{% if book %}{{ url_for('edit_book', book_id=book.id) }}{% else %}{{ url_for('new_book') }}{% endif %}">
+
+    <label>Cím:
+        <input type="text" name="title" value="{{ book.title if book else '' }}"><br>
+    </label>
+
+    <label>ISBN:
+        <input type="text" name="isbn" value="{{ book.isbn if book else '' }}"><br>
+    </label>
+
+    <label>Kiadás éve:
+        <input type="number" name="published_year" value="{{ book.published_year if book else '' }}"><br>
+    </label>
+
+    <label>Elérhető darabszám:
+        <input type="number" name="available_copies" value="{{ book.available_copies if book else '' }}"><br>
+    </label>
+
+    <label>Szerző:
+        <input type="text" name="author" value="{{ book.author.name if book and book.author else '' }}"><br>
+    </label>
+
+    <label>Kategória:
+        <input type="text" name="category" value="{{ book.category.name if book and book.category else '' }}"><br>
+    </label>
+
+    <button type="submit">Mentés</button>
+</form>
+{% endblock %}
